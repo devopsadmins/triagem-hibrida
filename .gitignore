@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/
+models/*.onnx
+models/*.json
+eval/results/
+bin/
+obj/
+*.user
+.vs/
+.idea/
+.env

@@ -1,0 +1,41 @@
+text,category
+"ordered 2 weeks ago and NOTHING, where is it???",DELIVERY
+"the parcel says delivered but its not at my door",DELIVERY
+"pls cancel the thing i bought yesterday b4 it ships",ORDER
+"i was charged twice for the same order",PAYMENT
+"my card got declined but money left my bank account",PAYMENT
+"need the receipt w/ my company tax id for accounting",INVOICE
+"can u send the bill again, lost the email",INVOICE
+"i want my money back, item arrived broken",REFUND
+"how many days until the refund shows on my card",REFUND
+"forgot my login and the reset email never comes",ACCOUNT
+"someone changed my email on my profile, not me!",ACCOUNT
+"delete all my data and close my profile",ACCOUNT
+"is there a phone number, i want to talk to a person",CONTACT
+"your chat bot is useless, get me a real human",CONTACT
+"stop sending me promo emails every day",SUBSCRIPTION
+"how do i stop the newsletter",SUBSCRIPTION
+"do you ship to portugal and how much does it cost",SHIPPING
+"can i change the delivery address, i moved",SHIPPING
+"great service, the guy on the phone was very kind",FEEDBACK
+"worst experience ever, i want to file a complaint",FEEDBACK
+"what is your cancellation fee",CANCEL
+"what happens if i cancel, do i pay a penalty",CANCEL
+"meu pedido não chegou ainda, cadê?",DELIVERY
+"quero cancelar a compra que fiz hoje",ORDER
+"fui cobrado duas vezes no cartão",PAYMENT
+"preciso da nota fiscal com o CNPJ da empresa",INVOICE
+"o produto veio quebrado, quero meu dinheiro de volta",REFUND
+"não consigo entrar na minha conta",ACCOUNT
+"quero falar com um atendente humano",CONTACT
+"parem de mandar email de promoção",SUBSCRIPTION
+"vocês entregam em Portugal?",SHIPPING
+"o atendimento foi ótimo, parabéns",FEEDBACK
+"qual a multa para cancelar?",CANCEL
+"payment went through but order shows pending, whats going on",ORDER
+"the shoes don't fit, how do i send them back for a refund",REFUND
+"i paid with paypal and it says failed but paypal took the money",PAYMENT
+"my invoice has the wrong address on it",INVOICE
+"package was left with neighbour and now they deny it",DELIVERY
+"I'd like to update the credit card on file for my account",PAYMENT
+"tracking hasn't moved in 5 days",DELIVERY

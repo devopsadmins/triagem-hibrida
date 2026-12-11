@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    ports: ["5080:8080"]
+    environment:
+      Llm__Provider: ${LLM_PROVIDER:-None}      # None | Anthropic | Ollama
+      Llm__Model: ${LLM_MODEL:-}
+      Llm__Endpoint: http://ollama:11434
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      Triage__Threshold: ${TRIAGE_THRESHOLD:-0.7}
+
+  # Opcional: LLM local e gratuito. Suba com `docker compose --profile ollama up`
+  ollama:
+    image: ollama/ollama
+    profiles: ["ollama"]
+    volumes: [ollama:/root/.ollama]
+
+volumes:
+  ollama:
