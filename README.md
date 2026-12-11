@@ -19,18 +19,22 @@ Measured with `eval/evaluate.py` on two sets:
 - **bitext**: 300 tickets from the held-out test split. The text looks like the training data.
 - **hard**: 40 tickets written by hand, with typos, mixed topics and Portuguese. The model never saw anything like them.
 
-| set | mode | accuracy | LLM calls | p50 ms | US$ / 1,000 tickets |
-|---|---|---|---|---|---|
-| bitext | ml | 99.3% | 0% | 0.1 | 0.00 |
-| hard | ml | 35.0% | 0% | 0.1 | 0.00 |
-| bitext | llm | _run it_ | 100% | | |
-| hard | llm | _run it_ | 100% | | |
-| bitext | hybrid | _run it_ | | | |
-| hard | hybrid | _run it_ | | | |
+| set | mode | accuracy | LLM calls | p50 ms | p95 ms | US$ / 1,000 tickets |
+|---|---|---|---|---|---|---|
+| bitext | ml | 99.3% | 0% | 0.1 | 0.1 | 0.00 |
+| bitext | llm | 96.7% | 100% | 1,438 | 2,380 | 3.17 |
+| bitext | **hybrid** | **99.3%** | 3% | 0.1 | 0.1 | **0.10** |
+| hard | ml | 35.0% | 0% | 0.1 | 0.1 | 0.00 |
+| hard | llm | 92.5% | 100% | 1,455 | 2,480 | 3.44 |
+| hard | **hybrid** | **85.0%** | 70% | 1,213 | 2,485 | **2.38** |
 
-The ML rows come from a real run. The LLM rows need an API key or a local Ollama, see below.
+Run on 2026-12-11 with `claude-opus-5-5` at low effort, threshold 0.7, prices US$ 4 / 20 per 1M input / output tokens.
 
-The classic model is excellent on text that looks like its training data and weak outside it. Its confidence score is the signal that decides when to pay for the LLM.
+What the numbers say:
+
+- **On normal traffic, the hybrid keeps the ML accuracy at 3% of the LLM cost.** Only 3% of the tickets went to the LLM, and latency stayed under a millisecond for the rest.
+- **The LLM alone is worse than the small model on familiar text** (96.7% against 99.3%). The small model learned this dataset's labelling habits; the LLM only sees the category names.
+- **On hard tickets, the hybrid goes from 35% to 85%** and spends 30% less than calling the LLM for everything. The gap to the LLM alone (92.5%) comes from tickets where the small model was wrong and confident at the same time, so the LLM was never asked. Raising the threshold buys part of that back, at a higher cost.
 
 ## Stack
 
@@ -101,7 +105,6 @@ The image trains the model in a Python stage, builds the API in a .NET stage, an
 
 ## Next steps
 
-- [ ] Fill the LLM rows of the results table
 - [ ] Plot accuracy and cost against the threshold, to pick it from data
 - [ ] Try a stronger classic model (sentence embeddings + logistic regression) and see how many LLM calls it saves
 - [ ] Cache LLM answers for repeated tickets
