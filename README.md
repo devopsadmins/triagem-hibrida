@@ -1,5 +1,7 @@
 # Hybrid ticket triage: classic ML first, LLM only when needed
 
+![Classic ML first, LLM only when the model is unsure](docs/cover.png)
+
 A support ticket comes in. A small model trained in Python picks the category in under a millisecond, running inside a .NET API through ONNX. When that model is not sure, the API asks an LLM, which also writes a first reply to the customer.
 
 The question this repo answers with numbers: **how much accuracy do you buy, and at what cost, by calling an LLM only for the hard tickets?**
